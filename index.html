@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuition Admission Form</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37,99,235,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Thank You Message */
+#thankyou {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: #16a34a;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media(max-width:600px){
+    form {
+        grid-template-columns: 1fr;
+    }
+    .full {
+        grid-column: span 1;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Tuition Admission Form</h1>
+    <p>Fill details to enroll</p>
+
+    <!-- Form -->
+    <form id="admissionForm">
+        <input type="text" placeholder="Student Name" required>
+        <input type="number" placeholder="Age" required>
+
+        <input type="text" placeholder="School Name" required>
+
+        <select required>
+            <option value="">Select Class</option>
+            <option>8th</option>
+            <option>9th</option>
+            <option>10th SSC</option>
+            <option>11th Science</option>
+            <option>12th Science</option>
+        </select>
+
+        <input type="text" placeholder="Parent Name" required>
+        <input type="tel" placeholder="Mobile Number" required>
+
+        <div class="full">
+            <button type="submit">Submit Admission</button>
+        </div>
+    </form>
+
+    <!-- Thank You Message -->
+    <div id="thankyou">
+        🎉 Thank you! We will contact you soon.
+    </div>
+
+</div>
+
+<script>
+document.getElementById("admissionForm").addEventListener("submit", function(e){
+    e.preventDefault(); // stop page reload
+
+    // hide form
+    this.style.display = "none";
+
+    // show thank you message
+    document.getElementById("thankyou").style.display = "block";
+});
+</script>
+
+</body>
+</html>
